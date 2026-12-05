@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ed">
+  <title>妖灵论坛 · 罗小黑战记</title>
+  <link rel="icon" href="mark.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="calendar.js"></script>
+  <script defer src="artwork.js"></script>
+  <script defer src="activity/links.js"></script>
+  <script defer src="activity/core.js"></script>
+  <script defer src="activity/vendor/qrcode.js"></script>
+  <script defer src="activity/media.js"></script>
+  <script defer src="activity/archive.js"></script>
+  <script defer src="activity/share.js"></script>
+  <script defer src="forum.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="brand">
+        <button type="button" class="share-avatar" id="share-avatar" aria-label="导入活动 JSON" title="导入活动 JSON"><img src="mark.webp" width="40" height="40" alt=""></button>
+        <a class="brand-home" href="#top">妖灵论坛</a>
+      </div>
+      <span class="film-name">罗小黑战记</span>
+      <nav aria-label="主导航"><a class="nav-button" id="section-link" href="#archive">妖灵档案</a></nav>
+    </div>
+  </header>
+  <input type="file" id="share-file" accept=".json,application/json" hidden>
+  <p id="share-feedback" role="status"></p>
+  <dialog id="share-dialog" aria-labelledby="share-heading">
+    <form id="export-form">
+      <header class="share-head">
+        <h2 id="share-heading">导出活动</h2>
+        <button type="button" class="share-close" aria-label="关闭">×</button>
+      </header>
+      <div class="share-tools"><label><input type="checkbox" id="share-all">全选</label><span id="share-count" aria-live="polite"></span></div>
+      <div id="share-list"></div>
+      <p id="export-status" class="status" role="status"></p>
+      <footer class="share-actions"><button type="submit" id="export-selected" disabled>导出 JSON</button></footer>
+    </form>
+  </dialog>
+  <main id="top">
+    <div class="intro">
+      <h1>妖灵论坛<span class="ink-dot" aria-hidden="true"></span></h1>
+      <div class="today"><span class="date-line" id="today"></span><span>北京时间</span></div>
+    </div>
+    <section class="gallery" id="art" aria-labelledby="term">
+      <div class="gallery-copy">
+        <p class="eyebrow"><span class="sprig" aria-hidden="true">✳</span> 二十四节气画册</p>
+        <h2 id="term">节气图</h2>
+        <p class="detail" id="series"></p>
+        <div class="cycle" id="cycle" aria-label="本节气展示顺序"></div>
+        <p role="status" id="art-status" class="status"></p>
+      </div>
+      <div class="stage">
+        <div class="ambient" aria-hidden="true"></div>
+        <button type="button" id="art-toggle" class="art-toggle" aria-label="节气插画，保存选项" aria-expanded="false" aria-controls="save-art" disabled>
+          <img id="current-art" alt="" hidden>
+        </button>
+        <button type="button" id="save-art" class="save-action" hidden disabled><span aria-hidden="true">↓</span> 保存原图</button>
+      </div>
+    </section>
+    <div class="community">
+      <section class="composer" aria-labelledby="compose-heading">
+        <h2 id="compose-heading" class="section-heading">发新帖</h2>
+        <form id="composer">
+          <label for="title">标题</label>
+          <input name="title" id="title" required placeholder="给帖子起个名字">
+          <label for="content">正文</label>
+          <textarea id="content" name="content" rows="4" required placeholder="有什么想和妖灵们聊聊？"></textarea>
+          <div class="submit-row"><button type="submit">发布帖子 <span aria-hidden="true">↗</span></button></div>
+          <p role="status" id="post-status" class="status"></p>
+        </form>
+      </section>
+      <section class="history" id="records" aria-labelledby="history-heading">
+        <div class="history-title"><h2 id="history-heading" class="section-heading">发帖记录</h2><span id="count">0 篇</span></div>
+        <div id="posts"></div>
+      </section>
+    </div>
+  </main>
+  <main id="archive" hidden>
+    <div class="intro">
+      <h1 id="archive-heading" tabindex="-1">妖灵档案<span class="ink-dot" aria-hidden="true"></span></h1>
+      <span id="archive-count" class="post-date">0 个活动</span>
+    </div>
+    <div id="archive-list"></div>
+  </main>
+</body>
+</html>
